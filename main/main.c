@@ -38,7 +38,7 @@ static const char *TAG = "main";
 /* ------------------------------ Pinagens e Constantes --------------------------------------*/
 
 // DeepSleep
-#define SLEEP_DURATION_MIN          0.2 // Tempo que o módulo deverá passar em deepsleep em minutos
+#define SLEEP_DURATION_MIN          15 // Tempo que o módulo deverá passar em deepsleep em minutos
 
 // Botão de Menu
 #define PIN_NUM_SETUP_BUTTON        35 

@@ -19,8 +19,8 @@ Arquivo destinado a implementar as funções de leitura do sensor de umidade do 
 static const char *TAG = "soil_sensor";
 
 // Variáveis de Calibração - Coeficientes de uma curva logaritmica
-#define INCLINACAO -97.974f    
-#define INTERCEPTO 874.607f 
+#define INCLINACAO -0.032f    
+#define INTERCEPTO 179.665f 
 
 
 // Inicialização dos parâmetros do ADS1115 (serão modificados pela função de inicialização do sensor)
@@ -53,7 +53,7 @@ static void calculate_moisture_percentage(int raw_value, float* percent_out) {
     }
 
     // Umidade(%) = a * ln(Raw) + b
-    float percent = -INCLINACAO * log((float)raw_value) + INTERCEPTO;
+    float percent = INCLINACAO * (float)raw_value + INTERCEPTO;
 
     // Definição dos extremos
     if (percent < 0.0f) percent = 0.0f;

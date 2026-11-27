@@ -14,9 +14,9 @@ Arquivo destinado a implementar as funções de leitura da tensão da bateria ut
 
 static const char *TAG = "battery_level";
 
-// Variáveis de Calibração - Definidas arbitrariamente antes dos testes reais
+// Variáveis de Calibração
 #define VALOR_CARREGADO 14800 
-#define VALOR_DESCARREGADO 11400   
+#define VALOR_DESCARREGADO 12000
 
 // Inicialização dos parâmetros do ADS1115 (serão modificados pela função de inicialização do sensor)
 static i2c_port_t ads_i2c_num = -1;
@@ -43,14 +43,20 @@ esp_err_t battery_level_init(i2c_port_t i2c_num, uint8_t i2c_address, int ads_ch
 // Função de calibração (Tensão lida --> Percentual)
 static void calculate_battery_percentage(int raw_value, float* percent_out) {
 
-    // Conversão com base nos valores máximos
-    float percent = (float)(VALOR_CARREGADO - raw_value) / (VALOR_CARREGADO - VALOR_DESCARREGADO) * 100.0f;
+    if (VALOR_CARREGADO <= VALOR_DESCARREGADO) {
+            *percent_out = 0.0f;
+            return;
+        }
+
+    // Ajuste
+    float percent = (float)(raw_value - VALOR_DESCARREGADO) / (VALOR_CARREGADO - VALOR_DESCARREGADO) * 100.0f;
     
     // Definição dos extremos
-    if (percent < 0.0f) percent = 0.0f;
-    if (percent > 100.0f) percent = 100.0f;
-
-    *percent_out = percent;
+    if (percent < 0.0f) {
+        percent = 0.0f;
+    } else if (percent > 100.0f) {
+        percent = 100.0f;
+    }
 }
 
 esp_err_t battery_level_read(float* battery_level) {
