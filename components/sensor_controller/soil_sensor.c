@@ -52,7 +52,7 @@ static void calculate_moisture_percentage(int raw_value, float* percent_out) {
         raw_value = 1; 
     }
 
-    // Umidade(%) = a * ln(Raw) + b
+    // Umidade(%) = a * Raw + b
     float percent = INCLINACAO * (float)raw_value + INTERCEPTO;
 
     // Definição dos extremos
